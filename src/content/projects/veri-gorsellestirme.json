@@ -1,0 +1,22 @@
+{
+  "id": "veri-gorsellestirme",
+  "category": "bi",
+  "tools": ["Python", "Seaborn", "Matplotlib", "Pandas", "Jupyter"],
+  "github": "https://github.com/Burak-Gokce/Veri_Gorsellestirme/blob/main/veri_gorsellestirme/g%C3%B6rsel1.ipynb",
+  "tr": {
+    "title": "Python ile Veri Görselleştirme",
+    "problem": "Uçak yolcu sayılarındaki mevsimsel değişim ve bir restoranda hesap tutarıyla bahşiş arasındaki ilişki hangi grafiklerle görülebilir?",
+    "data": "Seaborn’un flights veri seti 1949–1960 arasındaki aylık yolcu sayılarını, tips ise restoran hesaplarını ve bahşişleri içeriyor.",
+    "method": "Isı haritasında ayları satırlara, yılları sütunlara yerleştirdim. Dağılım grafiğinde her hesap için bir nokta çizip genel eğilimi bir regresyon doğrusuyla gösterdim.",
+    "result": "Temmuz 1960’ta yolcu sayısı 622 bine ulaştı. Aynı yılın ocak ayında bu sayı 417 bindi. Restoranda ise hesap yükseldikçe ortalama bahşiş arttı, ancak benzer hesaplara bırakılan bahşişler geniş bir aralığa yayıldı.",
+    "limits": "Bu grafikler iki örnek veri setindeki örüntüleri gösteriyor. Tek bir restoranın verileriyle tüm müşterilerin bahşiş davranışını genellemek mümkün değil."
+  },
+  "en": {
+    "title": "Data Visualization with Python",
+    "problem": "How can we show seasonality in air travel and the relationship between restaurant bills and tips?",
+    "data": "Seaborn’s flights dataset covers monthly passenger counts from 1949 to 1960. The tips dataset records restaurant bills and tips.",
+    "method": "I arranged months in rows and years in columns on a heatmap. For the restaurant data, I plotted each bill as a point and added a regression line to show the overall trend.",
+    "result": "Passenger counts reached 622,000 in July 1960, up from 417,000 in January. At the restaurant, larger bills tended to come with larger tips, but tips varied widely for similar bills.",
+    "limits": "These charts describe two sample datasets. Tipping patterns at one restaurant may differ from those elsewhere."
+  }
+}

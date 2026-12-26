@@ -6,7 +6,7 @@ export const categories = {
   tr: { bi: 'Veri Analitiği ve İş Zekâsı', ml: 'Makine Öğrenmesi', nlp: 'Doğal Dil İşleme', dl: 'Derin Öğrenme' },
   en: { bi: 'Data Analytics & BI', ml: 'Machine Learning', nlp: 'Natural Language Processing', dl: 'Deep Learning' },
 };
-const order = ['fraudlens', 'the-movies', 'instacart', 'house-prices', 'regression-models', 'ham-or-spam', 'movie-reviews', 'lda-topic-modeling', 'olist-bad-reviews', 'tensorflow-playground', 'multiclass-classification', 'salary-prediction', 'ecg-classification'];
+const order = ['fraudlens', 'the-movies', 'instacart', 'veri-gorsellestirme', 'house-prices', 'regression-models', 'ham-or-spam', 'movie-reviews', 'lda-topic-modeling', 'olist-bad-reviews', 'tensorflow-playground', 'multiclass-classification', 'salary-prediction', 'ecg-classification'];
 const orderById = new Map(order.map((id, index) => [id, index]));
 export const projects = (await getCollection('projects')).map(entry => entry.data)
   .sort((a, b) => (orderById.get(a.id) ?? order.length) - (orderById.get(b.id) ?? order.length) || a.id.localeCompare(b.id));
@@ -41,6 +41,10 @@ export const teams: Record<string, { names: string; contribution: string[] }> = 
   'the-movies': { names: 'Damla Eraslan · Gülay Yıldırım · Burak Gökçe · Gökberk Ozan', contribution: ['BigQuery ve dbt ile analiz, Power BI görselleştirmesi ve Python ile gişe geliri tahmin modellerinin karşılaştırılması.', 'Analysis with BigQuery and dbt, Power BI visualization, and comparison of box office prediction models in Python.'] },
 };
 export const media: Record<string, { file: string; caption: string[] }[]> = {
+  'veri-gorsellestirme': [
+    { file: 'viz-161.webp', caption: ['Aylık yolcu sayısı (bin kişi), 1949–1960', 'Monthly passengers (thousands), 1949–1960'] },
+    { file: 'viz-136.webp', caption: ['Hesap tutarı ve bahşiş (ABD doları)', 'Total bill and tip (USD)'] },
+  ],
   instacart: [
     { file: 'instacart-kpi.webp', caption: ['Sipariş, müşteri ve ürün KPI’ları','Order, customer, and product KPIs'] },
     { file: 'instacart-time.webp', caption: ['Gün ve saat bazında alışveriş yoğunluğu','Shopping activity by day and hour'] },
