@@ -1,18 +1,25 @@
 ---
 import { asset, type Lang } from '../data';
 import ImageViewer from './ImageViewer.astro';
-const { lang, items } = Astro.props as { lang: Lang; items: { file: string; caption: string[] }[] };
+const { lang, items } = Astro.props as { lang: Lang; items: { file: string; caption: string[]; heading?: string[] }[] };
 const tr = lang === 'tr';
+const groups: { title: string; images: typeof items }[] = [];
+for (const item of items) {
+  if (item.heading || !groups.length) {
+    groups.push({ title: item.heading?.[tr ? 0 : 1] ?? (tr ? 'Rapor görselleri' : 'Report visuals'), images: [] });
+  }
+  groups[groups.length - 1].images.push(item);
+}
 ---
-<section class="gallery" aria-labelledby="gallery-heading">
-  <h2 id="gallery-heading">{tr ? 'Rapor görselleri' : 'Report visuals'}</h2>
+{groups.map(({title, images}, i) => <section class="gallery" aria-labelledby={`gallery-heading-${i}`}>
+  <h2 id={`gallery-heading-${i}`}>{title}</h2>
   <div class="gallery-grid">
-    {items.map(item => <figure>
+    {images.map(item => <figure>
       <a class="zoom-image" href={asset(item.file)} data-caption={item.caption[tr ? 0 : 1]} aria-label={(tr ? 'Büyüt · ' : 'Enlarge · ') + item.caption[tr ? 0 : 1]}>
         <img src={asset(item.file)} alt={item.caption[tr ? 0 : 1]} loading="lazy" />
       </a>
       <figcaption>{item.caption[tr ? 0 : 1]}</figcaption>
     </figure>)}
   </div>
-  <ImageViewer lang={lang} />
-</section>
+</section>)}
+<ImageViewer lang={lang} />

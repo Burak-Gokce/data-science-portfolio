@@ -40,7 +40,16 @@ export const teams: Record<string, { names: string; contribution: string[] }> = 
   instacart: { names: 'Damla Eraslan · Burak Gökçe · Buse Hancı Akdoğan', contribution: ['BigQuery ve dbt ile veri modelleme, Power BI ile yedi KPI’ın görselleştirilmesi ve tekrar satın alma davranışının incelenmesi.', 'Data modeling in BigQuery and dbt, visualization of seven KPIs in Power BI, and analysis of repeat purchasing behavior.'] },
   'the-movies': { names: 'Damla Eraslan · Gülay Yıldırım · Burak Gökçe · Gökberk Ozan', contribution: ['BigQuery ve dbt ile analiz, Power BI görselleştirmesi ve Python ile gişe geliri tahmin modellerinin karşılaştırılması.', 'Analysis with BigQuery and dbt, Power BI visualization, and comparison of box office prediction models in Python.'] },
 };
-export const media: Record<string, { file: string; caption: string[] }[]> = {
+export const media: Record<string, { file: string; caption: string[]; heading?: string[] }[]> = {
+  fraudlens: [
+    { file: 'fraudlens-6.webp', heading: ['Streamlit uygulaması', 'Streamlit app'], caption: ['Tekil başvuru için müşteri ve kimlik bilgileri', 'Customer and identity inputs for a single application'] },
+    { file: 'fraudlens-7.webp', caption: ['CSV ile toplu analiz ve en riskli %15’in seçimi', 'Batch scoring from CSV and selection of the highest-risk 15%'] },
+    { file: 'fraudlens-8.webp', caption: ['96.843 başvurunun risk sıralaması ve test sonuçları', 'Risk rankings and test results for 96,843 applications'] },
+    { file: 'fraudlens-2.webp', heading: ['Proje sunumu', 'Project slides (Turkish)'], caption: ['Sınıf dengesizliği ve doğruluğun yanıltıcı etkisi', 'Why accuracy can mislead when only 1.10% of applications are fraudulent'] },
+    { file: 'fraudlens-3.webp', caption: ['Doğrulama setinde Rank Averaging ile %77,03 yakalama oranı', 'Rank averaging captured 77.03% of fraud cases in validation'] },
+    { file: 'fraudlens-4.webp', caption: ['Test setinde 1.428 vakadan 1.093’ü yakalandı (%76,54)', 'The model captured 1,093 of 1,428 test cases (76.54%)'] },
+    { file: 'fraudlens-5.webp', caption: ['SHAP ile değişken önemi ve test ayı için maliyet simülasyonu', 'SHAP feature importance and simulated costs for the test month'] },
+  ],
   'veri-gorsellestirme': [
     { file: 'viz-161.webp', caption: ['Aylık yolcu sayısı (bin kişi), 1949–1960', 'Monthly passengers (thousands), 1949–1960'] },
     { file: 'viz-136.webp', caption: ['Hesap tutarı ve bahşiş (ABD doları)', 'Total bill and tip (USD)'] },
