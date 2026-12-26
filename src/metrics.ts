@@ -4,6 +4,14 @@ export type Metric = {
   source: string | string[];
 };
 export const metrics: Record<string, Metric> = {
+  fraudlens: {
+    labels: [['Doğrulama','Validation'],['Test']],
+    series: [
+      { title: ['Yakalama oranı','Recall'], values: [77.03,76.54], unit: '%' },
+      { title: ['ROC-AUC'], values: [0.8948,0.8991] },
+    ],
+    source: ['FraudLens · %15 inceleme kapasitesi · Son iki ay', 'FraudLens · 15% review capacity · Final two months'],
+  },
   instacart: {
     labels: [['Çoğunluk baseline’ı','Majority baseline'], ['Logistic Regression'], ['Balanced Logistic Regression'], ['Random Forest']],
     series: [

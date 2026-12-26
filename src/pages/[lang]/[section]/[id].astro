@@ -18,6 +18,12 @@ const copy = project[lang];
 const team = teams[project.id];
 const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 6 });
 const values: Record<string, { value: number; prefix?: string; suffix?: string; label: string[] }[]> = {
+  fraudlens: [
+    { value: 96843, label: ['Test başvurusu','Test applications'] },
+    { value: 14526, label: ['İncelenecek başvuru','Selected for review'] },
+    { value: 1093, label: ['Listelenen vaka','Fraud cases captured'] },
+    { value: 335, label: ['Kaçırılan vaka','Missed fraud cases'] },
+  ],
   instacart: [
     { value: 3.35, suffix: tr ? ' Mn' : ' M', label: ['Toplam sipariş','Total orders'] },
     { value: 206209, label: ['Benzersiz müşteri','Unique customers'] },
@@ -48,6 +54,7 @@ const values: Record<string, { value: number; prefix?: string; suffix?: string; 
       <h1>{copy.title}</h1>
       <p class="intro">{copy.problem}</p>
       <ul class="tags" aria-label={tr ? 'Teknolojiler' : 'Technologies'}>{project.tools.map(tool => <li>{tool}</li>)}</ul>
+      {project.id === 'fraudlens' && <a class="button primary" href="https://fraudlens-risk.streamlit.app/">{tr ? 'Canlı demoyu aç' : 'Open live demo'} ↗</a>}
     </header>
     {values[project.id] && <div class="kpi-grid">
       {values[project.id].map(kpi => <div class="panel kpi"><strong>{(kpi.prefix ?? '') + number.format(kpi.value) + (kpi.suffix ?? '')}</strong><span>{kpi.label[index]}</span></div>)}

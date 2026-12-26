@@ -1,0 +1,22 @@
+{
+  "id": "fraudlens",
+  "category": "ml",
+  "tools": ["Python", "CatBoost", "XGBoost", "LightGBM", "Optuna", "SHAP", "Streamlit"],
+  "github": "https://github.com/Burak-Gokce/bank-account-fraud-detection",
+  "tr": {
+    "title": "FraudLens · Banka hesabı açılışında dolandırıcılık tespiti",
+    "problem": "Bir banka başvuruların yalnızca %15’ini inceleyebiliyorsa hangi başvurulara öncelik vermeli?",
+    "data": "Bir milyon sentetik hesap başvurusunun %1,10’u dolandırıcılık olarak etiketlenmişti. Son ayın 96.843 başvurusunu test için ayırdık.",
+    "method": "Modelleri zaman sırasını koruyarak değerlendirdik. CatBoost, XGBoost ve LightGBM’in risk sıralamalarının eşit ağırlıklı ortalamasını aldık. SHAP ile model tahminlerini inceledik.",
+    "result": "İnceleme listesindeki 14.526 başvuru, 1.428 dolandırıcılık vakasının 1.093’ünü içeriyordu. Aynı kapasitede rastgele seçimle beklenenin 5,10 katı kadar vakayı listeye aldık. Test ROC-AUC değeri 0,8991 oldu.",
+    "limits": "İnceleme listesinde 13.433 normal başvuru da vardı ve 335 vaka listenin dışında kaldı. Sıralama puanı bir olasılık değildir. Gerçek banka verilerinde kullanmadan önce performans ve inceleme maliyeti yeniden değerlendirilmelidir."
+  },
+  "en": {
+    "title": "FraudLens · Bank Account Fraud Detection",
+    "problem": "If a bank can review only 15% of applications, which ones should it investigate first?",
+    "data": "Of one million synthetic account applications, 1.10% were labeled as fraudulent. We held out the final month’s 96,843 applications for testing.",
+    "method": "We evaluated models in chronological order and averaged the risk ranks from CatBoost, XGBoost and LightGBM with equal weights. We used SHAP to examine model predictions.",
+    "result": "The 14,526 applications selected for review included 1,093 of 1,428 fraud cases. This was 5.10 times the expected yield of random selection at the same capacity. Test ROC-AUC was 0.8991.",
+    "limits": "The list also included 13,433 legitimate applications and missed 335 fraud cases. A rank score is not a probability. Deployment would require validation on real applications and an assessment of review costs."
+  }
+}

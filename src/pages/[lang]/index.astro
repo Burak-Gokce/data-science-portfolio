@@ -6,8 +6,9 @@ export function getStaticPaths() { return languages.map(lang => ({ params: { lan
 const { lang } = Astro.props;
 const tr = lang === 'tr';
 const index = tr ? 0 : 1;
-const featured = projects.filter(p => ['instacart', 'the-movies'].includes(p.id));
+const featured = projects.filter(p => ['fraudlens', 'the-movies', 'instacart'].includes(p.id));
 const featureInfo = {
+  fraudlens: { image: '', unit: tr ? 'başvuru' : 'applications', label: tr ? 'Bankacılık ve risk analitiği' : 'Banking and risk analytics' },
   instacart: { image: 'instacart-kpi.webp', unit: tr ? 'milyon sipariş' : 'million orders', label: tr ? 'Perakende ve müşteri analitiği' : 'Retail and customer analytics' },
   'the-movies': { image: 'movies-cover.webp', unit: tr ? 'film' : 'films', label: tr ? 'Film ve gişe analitiği' : 'Film and box office analytics' },
 };
@@ -48,13 +49,19 @@ const count = new Intl.NumberFormat(lang);
     <div class="feature-grid">
       {featured.map(p => {
         const info = featureInfo[p.id as keyof typeof featureInfo];
-        return <article class="feature panel">
-          <a class="feature-image" href={detail(lang,p.id)} aria-label={p[lang].title}><img src={asset(info.image)} alt="" loading="lazy" /></a>
+        return <article class:list={['feature','panel',p.id === 'fraudlens' && 'fraud-feature']}>
+          <a class="feature-image" href={detail(lang,p.id)} aria-label={p[lang].title}>{p.id === 'fraudlens' ? <div class="fraud-chart">
+            <strong>FraudLens</strong>
+            {[[tr ? 'İnceleme kapasitesi' : 'Review capacity',15],[tr ? 'Yakalanan vakalar' : 'Fraud recall',76.54]].map(([label,n]) => <div>
+              <div class="fraud-label"><span>{label}</span><b>{new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2}).format(Number(n)/100)}</b></div>
+              <div class="fraud-track"><div style={{width: n + '%'}}></div></div>
+            </div>)}
+          </div> : <img src={asset(info.image)} alt="" loading="lazy" />}</a>
           <div class="feature-copy">
             <p class="eyebrow">{info.label}</p>
             <h3><a href={detail(lang,p.id)}>{p[lang].title}</a></h3>
             <p>{p[lang].problem}</p>
-            <div class="feature-end"><span><strong>{p.id === 'instacart' ? count.format(3.35) : count.format(5275)}</strong> {info.unit}</span><a href={detail(lang,p.id)}>{tr ? 'Vakayı incele' : 'Read case study'}</a></div>
+            <div class="feature-end"><span><strong>{p.id === 'fraudlens' ? count.format(1000000) : p.id === 'instacart' ? count.format(3.35) : count.format(5275)}</strong> {info.unit}</span><a href={detail(lang,p.id)}>{tr ? 'Vakayı incele' : 'Read case study'}</a></div>
           </div>
         </article>;
       })}

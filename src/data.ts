@@ -6,7 +6,7 @@ export const categories = {
   tr: { bi: 'Veri Analitiği ve İş Zekâsı', ml: 'Makine Öğrenmesi', nlp: 'Doğal Dil İşleme', dl: 'Derin Öğrenme' },
   en: { bi: 'Data Analytics & BI', ml: 'Machine Learning', nlp: 'Natural Language Processing', dl: 'Deep Learning' },
 };
-const order = ['instacart', 'the-movies', 'house-prices', 'regression-models', 'ham-or-spam', 'movie-reviews', 'lda-topic-modeling', 'olist-bad-reviews', 'tensorflow-playground', 'multiclass-classification', 'salary-prediction', 'ecg-classification'];
+const order = ['fraudlens', 'the-movies', 'instacart', 'house-prices', 'regression-models', 'ham-or-spam', 'movie-reviews', 'lda-topic-modeling', 'olist-bad-reviews', 'tensorflow-playground', 'multiclass-classification', 'salary-prediction', 'ecg-classification'];
 const orderById = new Map(order.map((id, index) => [id, index]));
 export const projects = (await getCollection('projects')).map(entry => entry.data)
   .sort((a, b) => (orderById.get(a.id) ?? order.length) - (orderById.get(b.id) ?? order.length) || a.id.localeCompare(b.id));
@@ -36,6 +36,7 @@ export const skills = [
   { name: ['Derin öğrenme ve araçlar','Deep learning & tools'], items: ['TensorFlow','Keras','RNN','LSTM','Jupyter','Git','Docker'] },
 ];
 export const teams: Record<string, { names: string; contribution: string[] }> = {
+  fraudlens: { names: 'Burak Gökçe · Damla Eraslan', contribution: ['Zamansal doğrulama, model optimizasyonu ve inceleme kapasitesine göre performans analizi.', 'Temporal validation, model tuning and evaluation under review capacity constraints.'] },
   instacart: { names: 'Damla Eraslan · Burak Gökçe · Buse Hancı Akdoğan', contribution: ['BigQuery ve dbt ile veri modelleme, Power BI ile yedi KPI’ın görselleştirilmesi ve tekrar satın alma davranışının incelenmesi.', 'Data modeling in BigQuery and dbt, visualization of seven KPIs in Power BI, and analysis of repeat purchasing behavior.'] },
   'the-movies': { names: 'Damla Eraslan · Gülay Yıldırım · Burak Gökçe · Gökberk Ozan', contribution: ['BigQuery ve dbt ile analiz, Power BI görselleştirmesi ve Python ile gişe geliri tahmin modellerinin karşılaştırılması.', 'Analysis with BigQuery and dbt, Power BI visualization, and comparison of box office prediction models in Python.'] },
 };
