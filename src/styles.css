@@ -189,13 +189,8 @@ dialog p { margin-top: .5rem; }
 }
 
 .fraud-feature { grid-column: 1 / -1; border-color: #426484; }
-.fraud-feature .feature-image { display:grid; align-items:center; background:linear-gradient(125deg,#183955,#101e33); text-decoration:none; }
-.fraud-chart { padding:clamp(20px,4vw,46px); color:var(--text); }
-.fraud-chart strong { font-size:1.65rem; }
-.fraud-label { display:flex; justify-content:space-between; gap:8px; margin:1rem 0 .35rem; }
-.fraud-track { background:#344c66; border-radius:8px; overflow:hidden; }
-.fraud-track div { height:10px; background:var(--accent); }
-.fraud-chart > div:last-child .fraud-track div { background:#55e0bd; }
+.fraud-feature .feature-image { display:grid; align-items:center; background:#000; }
+.fraud-feature .feature-image img { aspect-ratio:16/9; object-fit:contain; transform:none; }
 .detail-header .button { margin-top:1rem; }
 @media (min-width: 780px) {
   .fraud-feature { display:grid; grid-template-columns: 1fr 1fr; }
